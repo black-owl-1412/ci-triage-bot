@@ -1,0 +1,611 @@
+{
+  "summary": {
+    "model": "regex-baseline",
+    "all": {
+      "scenarios": 29,
+      "category_correct": 25,
+      "culprit_correct": 29,
+      "both_correct": 25,
+      "explained": 0
+    },
+    "tuned": {
+      "scenarios": 20,
+      "category_correct": 19,
+      "culprit_correct": 20,
+      "both_correct": 19,
+      "explained": 0
+    },
+    "heldout": {
+      "scenarios": 9,
+      "category_correct": 6,
+      "culprit_correct": 9,
+      "both_correct": 6,
+      "explained": 0
+    },
+    "avg_seconds": 0,
+    "total_tokens": 0
+  },
+  "results": [
+    {
+      "id": "01-lint-unused-import",
+      "split": "tuned",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "Keyword rules matched lint.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "02-lint-unused-variable",
+      "split": "tuned",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/cart.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/cart.py",
+        "root_cause": "Keyword rules matched lint.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "03-lint-none-comparison",
+      "split": "tuned",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/text.py",
+        "root_cause": "Keyword rules matched lint.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "04-lint-bare-except",
+      "split": "tuned",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/config.py",
+        "root_cause": "Keyword rules matched lint.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "05-syntax-missing-colon",
+      "split": "tuned",
+      "expected_category": "syntax_error",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "syntax_error",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "Keyword rules matched syntax_error.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "06-syntax-bad-indent",
+      "split": "tuned",
+      "expected_category": "syntax_error",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "syntax_error",
+        "culprit_file": "shop/text.py",
+        "root_cause": "Keyword rules matched syntax_error.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "07-dependency-missing-package",
+      "split": "tuned",
+      "expected_category": "dependency",
+      "expected_culprits": [
+        "shop/text.py",
+        "requirements.txt"
+      ],
+      "diagnosis": {
+        "category": "dependency",
+        "culprit_file": "shop/text.py",
+        "root_cause": "Keyword rules matched dependency.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "08-dependency-nonexistent-version",
+      "split": "tuned",
+      "expected_category": "dependency",
+      "expected_culprits": [
+        "requirements.txt"
+      ],
+      "diagnosis": {
+        "category": "dependency",
+        "culprit_file": "requirements.txt",
+        "root_cause": "Keyword rules matched dependency.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "09-dependency-version-conflict",
+      "split": "tuned",
+      "expected_category": "dependency",
+      "expected_culprits": [
+        "requirements.txt"
+      ],
+      "diagnosis": {
+        "category": "dependency",
+        "culprit_file": "requirements.txt",
+        "root_cause": "Keyword rules matched dependency.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "10-import-renamed-function",
+      "split": "tuned",
+      "expected_category": "import_error",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "Keyword rules matched import_error.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "11-import-circular",
+      "split": "tuned",
+      "expected_category": "import_error",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "Keyword rules matched import_error.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "12-test-discount-inverted",
+      "split": "tuned",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "13-test-rounding-mode",
+      "split": "tuned",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "14-test-subtotal-ignores-quantity",
+      "split": "tuned",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/cart.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/cart.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "15-test-slug-drops-digits",
+      "split": "tuned",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/text.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "16-runtime-type-error",
+      "split": "tuned",
+      "expected_category": "runtime_error",
+      "expected_culprits": [
+        "shop/cart.py"
+      ],
+      "diagnosis": {
+        "category": "runtime_error",
+        "culprit_file": "shop/cart.py",
+        "root_cause": "Keyword rules matched runtime_error.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "17-runtime-attribute-error",
+      "split": "tuned",
+      "expected_category": "runtime_error",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "runtime_error",
+        "culprit_file": "shop/config.py",
+        "root_cause": "Keyword rules matched runtime_error.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "18-env-required-var-missing",
+      "split": "tuned",
+      "expected_category": "env_config",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "env_config",
+        "culprit_file": "shop/config.py",
+        "root_cause": "Keyword rules matched env_config.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "19-env-invalid-default",
+      "split": "tuned",
+      "expected_category": "env_config",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "env_config",
+        "culprit_file": "shop/config.py",
+        "root_cause": "Keyword rules matched env_config.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "20-flaky-random-input",
+      "split": "tuned",
+      "expected_category": "flaky",
+      "expected_culprits": [
+        "tests/test_pricing.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "tests/test_pricing.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "21-heldout-undefined-name",
+      "split": "heldout",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/text.py",
+        "root_cause": "Keyword rules matched lint.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "22-heldout-impossible-version-range",
+      "split": "heldout",
+      "expected_category": "dependency",
+      "expected_culprits": [
+        "requirements.txt"
+      ],
+      "diagnosis": {
+        "category": "dependency",
+        "culprit_file": "requirements.txt",
+        "root_cause": "Keyword rules matched dependency.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "23-heldout-missing-thousands-separator",
+      "split": "heldout",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/text.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "24-heldout-dict-lookup-without-fallback",
+      "split": "heldout",
+      "expected_category": "runtime_error",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "env_config",
+        "culprit_file": "shop/text.py",
+        "root_cause": "Keyword rules matched env_config.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "25-heldout-renamed-env-var",
+      "split": "heldout",
+      "expected_category": "env_config",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/config.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "26-heldout-wrong-module-path",
+      "split": "heldout",
+      "expected_category": "import_error",
+      "expected_culprits": [
+        "shop/cart.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/cart.py",
+        "root_cause": "Keyword rules matched import_error.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "27-heldout-set-ordering",
+      "split": "heldout",
+      "expected_category": "flaky",
+      "expected_culprits": [
+        "tests/test_text.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "tests/test_text.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "28-heldout-unclosed-parenthesis",
+      "split": "heldout",
+      "expected_category": "syntax_error",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "syntax_error",
+        "culprit_file": "shop/config.py",
+        "root_cause": "Keyword rules matched syntax_error.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    },
+    {
+      "id": "29-heldout-wrong-test-expectation",
+      "split": "heldout",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "tests/test_pricing.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "tests/test_pricing.py",
+        "root_cause": "Keyword rules matched test_failure.",
+        "suggested_fix": "(baseline does not suggest fixes)",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 0,
+      "seconds": 0.0
+    }
+  ]
+}
