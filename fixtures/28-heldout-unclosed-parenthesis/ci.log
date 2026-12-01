@@ -1,0 +1,15 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+invalid-syntax: unexpected EOF while parsing
+  --> shop/config.py:18:7
+   |
+17 |         tax_rate=Decimal(os.environ.get("SHOP_TAX_RATE", "0.20"),
+18 |     )
+   |      ^
+
+Found 1 error.
+##[error]Process completed with exit code 1.

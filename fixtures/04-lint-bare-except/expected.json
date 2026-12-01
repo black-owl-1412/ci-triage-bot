@@ -1,0 +1,16 @@
+{
+  "id": "04-lint-bare-except",
+  "category": "lint",
+  "title": "Fall back to default tax rate on bad input",
+  "root_cause": "get_settings uses a bare `except:` clause (ruff E722).",
+  "culprit_files": [
+    "shop/config.py"
+  ],
+  "evidence": [
+    "bare",
+    "except:"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

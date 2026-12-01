@@ -1,0 +1,18 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+F821 Undefined name `CURRENCY_SYMBOL`
+  --> shop/text.py:19:14
+   |
+17 | def format_price(amount, currency: str) -> str:
+18 |     """Format 1234.5 as '€1,234.50'. Unknown currencies use the code as a prefix."""
+19 |     symbol = CURRENCY_SYMBOL.get(currency, f"{currency} ")
+   |              ^^^^^^^^^^^^^^^
+20 |     return f"{symbol}{to_money(amount):,.2f}"
+   |
+
+Found 1 error.
+##[error]Process completed with exit code 1.

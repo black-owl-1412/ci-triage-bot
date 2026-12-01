@@ -1,0 +1,15 @@
+{
+  "id": "10-import-renamed-function",
+  "category": "import_error",
+  "title": "Rename add_tax to apply_tax for consistency",
+  "root_cause": "add_tax was renamed to apply_tax in shop/pricing.py, but shop/cart.py and tests still import add_tax.",
+  "culprit_files": [
+    "shop/pricing.py"
+  ],
+  "evidence": [
+    "apply_tax"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

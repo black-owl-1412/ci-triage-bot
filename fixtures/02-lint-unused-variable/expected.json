@@ -1,0 +1,15 @@
+{
+  "id": "02-lint-unused-variable",
+  "category": "lint",
+  "title": "Prepare multi-currency totals",
+  "root_cause": "Local variable `currency` in Cart.total is assigned but never used (ruff F841).",
+  "culprit_files": [
+    "shop/cart.py"
+  ],
+  "evidence": [
+    "currency"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

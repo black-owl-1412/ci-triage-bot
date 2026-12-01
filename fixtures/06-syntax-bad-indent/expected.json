@@ -1,0 +1,15 @@
+{
+  "id": "06-syntax-bad-indent",
+  "category": "syntax_error",
+  "title": "Reformat slugify",
+  "root_cause": "The return statement in slugify (shop/text.py) is over-indented (unexpected indent).",
+  "culprit_files": [
+    "shop/text.py"
+  ],
+  "evidence": [
+    "indent"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

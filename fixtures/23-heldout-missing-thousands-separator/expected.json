@@ -1,0 +1,18 @@
+{
+  "id": "23-heldout-missing-thousands-separator",
+  "category": "test_failure",
+  "title": "Simplify price formatting",
+  "root_cause": "format_price changed its format spec from ',.2f' to '.2f', dropping the thousands separator.",
+  "culprit_files": [
+    "shop/text.py"
+  ],
+  "evidence": [
+    "separator",
+    "comma",
+    ",.2f",
+    "thousands"
+  ],
+  "flaky": false,
+  "split": "heldout",
+  "tags": []
+}

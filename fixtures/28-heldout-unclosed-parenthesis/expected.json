@@ -1,0 +1,18 @@
+{
+  "id": "28-heldout-unclosed-parenthesis",
+  "category": "syntax_error",
+  "title": "Reformat settings constructor",
+  "root_cause": "A closing parenthesis was removed from the tax_rate line in get_settings, leaving '(' unclosed.",
+  "culprit_files": [
+    "shop/config.py"
+  ],
+  "evidence": [
+    "parenthes",
+    "bracket",
+    "never closed",
+    "unclosed"
+  ],
+  "flaky": false,
+  "split": "heldout",
+  "tags": []
+}

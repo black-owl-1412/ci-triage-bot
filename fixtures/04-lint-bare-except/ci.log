@@ -1,0 +1,19 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+E722 Do not use bare `except`
+  --> shop/config.py:17:5
+   |
+15 |     try:
+16 |         tax_rate = Decimal(os.environ.get("SHOP_TAX_RATE", "0.20"))
+17 |     except:
+   |     ^^^^^^
+18 |         tax_rate = Decimal("0.20")
+19 |     return Settings(
+   |
+
+Found 1 error.
+##[error]Process completed with exit code 1.

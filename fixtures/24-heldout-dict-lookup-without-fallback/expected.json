@@ -1,0 +1,20 @@
+{
+  "id": "24-heldout-dict-lookup-without-fallback",
+  "category": "runtime_error",
+  "title": "Fail loudly on unknown currencies",
+  "root_cause": "format_price now indexes CURRENCY_SYMBOLS[currency] without a fallback, raising KeyError for unknown codes like 'MAD'.",
+  "culprit_files": [
+    "shop/text.py"
+  ],
+  "evidence": [
+    "fallback",
+    ".get",
+    "unknown currenc",
+    "CURRENCY_SYMBOLS["
+  ],
+  "flaky": false,
+  "split": "heldout",
+  "tags": [
+    "misleading"
+  ]
+}

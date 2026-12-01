@@ -1,0 +1,12 @@
+diff --git a/tests/test_text.py b/tests/test_text.py
+--- a/tests/test_text.py
++++ b/tests/test_text.py
+@@ -17,3 +17,8 @@
+ 
+ def test_format_price_unknown_currency():
+     assert format_price(3, "MAD") == "MAD 3.00"
++
++
++def test_supported_currencies():
++    codes = {"EUR", "USD", "GBP"}
++    assert list(codes) == ["EUR", "USD", "GBP"]

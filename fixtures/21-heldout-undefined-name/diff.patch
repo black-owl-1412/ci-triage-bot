@@ -1,0 +1,10 @@
+diff --git a/shop/text.py b/shop/text.py
+--- a/shop/text.py
++++ b/shop/text.py
+@@ -16,5 +16,5 @@
+ 
+ def format_price(amount, currency: str) -> str:
+     """Format 1234.5 as '€1,234.50'. Unknown currencies use the code as a prefix."""
+-    symbol = CURRENCY_SYMBOLS.get(currency, f"{currency} ")
++    symbol = CURRENCY_SYMBOL.get(currency, f"{currency} ")
+     return f"{symbol}{to_money(amount):,.2f}"

@@ -1,0 +1,15 @@
+{
+  "id": "13-test-rounding-mode",
+  "category": "test_failure",
+  "title": "Round money down to avoid overcharging",
+  "root_cause": "to_money switched from ROUND_HALF_UP to ROUND_DOWN, so 2.675 becomes 2.67 instead of 2.68.",
+  "culprit_files": [
+    "shop/pricing.py"
+  ],
+  "evidence": [
+    "ROUND_DOWN"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

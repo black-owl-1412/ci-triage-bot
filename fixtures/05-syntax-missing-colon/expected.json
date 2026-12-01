@@ -1,0 +1,15 @@
+{
+  "id": "05-syntax-missing-colon",
+  "category": "syntax_error",
+  "title": "Tidy apply_discount signature",
+  "root_cause": "The `def apply_discount(...)` line in shop/pricing.py is missing its trailing colon.",
+  "culprit_files": [
+    "shop/pricing.py"
+  ],
+  "evidence": [
+    "colon"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

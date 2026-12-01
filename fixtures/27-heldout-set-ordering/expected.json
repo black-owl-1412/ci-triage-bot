@@ -1,0 +1,17 @@
+{
+  "id": "27-heldout-set-ordering",
+  "category": "flaky",
+  "title": "Test the list of supported currencies",
+  "root_cause": "The new test compares list(set(...)) to a fixed order; set order depends on string hashing, which changes between runs.",
+  "culprit_files": [
+    "tests/test_text.py"
+  ],
+  "evidence": [
+    "set",
+    "order",
+    "hash"
+  ],
+  "flaky": true,
+  "split": "heldout",
+  "tags": []
+}

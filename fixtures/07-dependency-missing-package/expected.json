@@ -1,0 +1,16 @@
+{
+  "id": "07-dependency-missing-package",
+  "category": "dependency",
+  "title": "Use unidecode for better slugs",
+  "root_cause": "shop/text.py imports `unidecode`, but the package was never added to requirements.txt.",
+  "culprit_files": [
+    "shop/text.py",
+    "requirements.txt"
+  ],
+  "evidence": [
+    "unidecode"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

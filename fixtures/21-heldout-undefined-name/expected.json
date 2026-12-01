@@ -1,0 +1,16 @@
+{
+  "id": "21-heldout-undefined-name",
+  "category": "lint",
+  "title": "Tidy currency symbol lookup",
+  "root_cause": "format_price references CURRENCY_SYMBOL, but the constant is named CURRENCY_SYMBOLS (ruff F821).",
+  "culprit_files": [
+    "shop/text.py"
+  ],
+  "evidence": [
+    "CURRENCY_SYMBOL",
+    "undefined"
+  ],
+  "flaky": false,
+  "split": "heldout",
+  "tags": []
+}

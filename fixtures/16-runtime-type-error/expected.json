@@ -1,0 +1,16 @@
+{
+  "id": "16-runtime-type-error",
+  "category": "runtime_error",
+  "title": "Avoid double rounding in Cart.add",
+  "root_cause": "Cart.add no longer converts unit_price with to_money, so string prices reach the sum and raise TypeError.",
+  "culprit_files": [
+    "shop/cart.py"
+  ],
+  "evidence": [
+    "to_money",
+    "string"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

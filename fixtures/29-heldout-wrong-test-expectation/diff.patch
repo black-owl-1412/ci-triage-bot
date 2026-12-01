@@ -1,0 +1,9 @@
+diff --git a/tests/test_pricing.py b/tests/test_pricing.py
+--- a/tests/test_pricing.py
++++ b/tests/test_pricing.py
+@@ -25,4 +25,4 @@
+ 
+ 
+ def test_add_tax():
+-    assert add_tax("10.00", "0.20") == Decimal("12.00")
++    assert add_tax("10.00", "0.20") == Decimal("12.20")

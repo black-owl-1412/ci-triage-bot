@@ -1,0 +1,11 @@
+diff --git a/shop/pricing.py b/shop/pricing.py
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -18,6 +18,6 @@
+     return to_money(Decimal(str(price)) * remaining)
+ 
+ 
+-def add_tax(price, rate) -> Decimal:
++def apply_tax(price, rate) -> Decimal:
+     """Return the price with tax added. `rate` is a fraction, e.g. 0.20 for 20%."""
+     return to_money(Decimal(str(price)) * (Decimal(1) + Decimal(str(rate))))

@@ -1,0 +1,20 @@
+[project]
+name = "ci-triage-bot"
+version = "0.1.0"
+description = "An LLM agent that diagnoses failing CI builds and explains the root cause on the pull request."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["demo_app", "fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# The catalog is mostly one-sentence prose; wrapping it hurts readability.
+"bench/scenarios.py" = ["E501"]

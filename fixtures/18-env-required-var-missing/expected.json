@@ -1,0 +1,15 @@
+{
+  "id": "18-env-required-var-missing",
+  "category": "env_config",
+  "title": "Require explicit tax rate",
+  "root_cause": "get_settings now requires SHOP_TAX_RATE (os.environ[...]) but CI does not set it, raising KeyError.",
+  "culprit_files": [
+    "shop/config.py"
+  ],
+  "evidence": [
+    "SHOP_TAX_RATE"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "20-flaky-random-input",
+  "category": "flaky",
+  "title": "Add property-style discount test",
+  "root_cause": "The new test picks a random discount; when it picks 0 the price is unchanged and the strict `<` assertion fails.",
+  "culprit_files": [
+    "tests/test_pricing.py"
+  ],
+  "evidence": [
+    "random"
+  ],
+  "flaky": true,
+  "split": "tuned",
+  "tags": []
+}

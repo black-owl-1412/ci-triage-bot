@@ -1,0 +1,12 @@
+diff --git a/shop/cart.py b/shop/cart.py
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -4,7 +4,7 @@
+ from decimal import Decimal
+ 
+ from shop.config import get_settings
+-from shop.pricing import add_tax, apply_discount, to_money
++from shop.prices import add_tax, apply_discount, to_money
+ 
+ 
+ @dataclass

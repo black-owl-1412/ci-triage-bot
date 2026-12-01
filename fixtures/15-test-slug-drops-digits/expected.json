@@ -1,0 +1,16 @@
+{
+  "id": "15-test-slug-drops-digits",
+  "category": "test_failure",
+  "title": "Strip symbols from slugs",
+  "root_cause": "The slugify regex changed to [^a-zA-Z]+, which drops digits ('250g' becomes 'g').",
+  "culprit_files": [
+    "shop/text.py"
+  ],
+  "evidence": [
+    "digit",
+    "0-9"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

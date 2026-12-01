@@ -1,0 +1,52 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+All checks passed!
+##[group]Run python -m pytest -p no:cacheprovider --color=no
+python -m pytest -p no:cacheprovider --color=no
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/shop/shop
+configfile: pyproject.toml
+testpaths: tests
+collected 18 items
+
+tests/test_cart.py FF...                                                 [ 27%]
+tests/test_pricing.py ........                                           [ 72%]
+tests/test_text.py .....                                                 [100%]
+
+=================================== FAILURES ===================================
+________________________ test_subtotal_counts_quantity _________________________
+
+    def test_subtotal_counts_quantity():
+        cart = Cart()
+        cart.add("book", "12.50", 2)
+        cart.add("pen", 1.2)
+>       assert cart.subtotal() == Decimal("26.20")
+E       AssertionError: assert Decimal('13.70') == Decimal('26.20')
+E        +  where Decimal('13.70') = subtotal()
+E        +    where subtotal = Cart(items=[LineItem(sku='book', unit_price=Decimal('12.50'), quantity=2), LineItem(sku='pen', unit_price=Decimal('1.20'), quantity=1)]).subtotal
+E        +  and   Decimal('26.20') = Decimal('26.20')
+
+tests/test_cart.py:18: AssertionError
+_____________________ test_total_applies_discount_then_tax _____________________
+
+    def test_total_applies_discount_then_tax():
+        cart = Cart()
+        cart.add("book", "12.50", 2)
+>       assert cart.total(discount_percent=10) == Decimal("27.00")
+E       AssertionError: assert Decimal('13.50') == Decimal('27.00')
+E        +  where Decimal('13.50') = total(discount_percent=10)
+E        +    where total = Cart(items=[LineItem(sku='book', unit_price=Decimal('12.50'), quantity=2)]).total
+E        +  and   Decimal('27.00') = Decimal('27.00')
+
+tests/test_cart.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cart.py::test_subtotal_counts_quantity - AssertionError: as...
+FAILED tests/test_cart.py::test_total_applies_discount_then_tax - AssertionEr...
+========================= 2 failed, 16 passed in 0.03s =========================
+##[error]Process completed with exit code 1.

@@ -1,0 +1,76 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+All checks passed!
+##[group]Run python -m pytest -p no:cacheprovider --color=no
+python -m pytest -p no:cacheprovider --color=no
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/shop/shop
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 18 items
+
+tests/test_cart.py .FF..                                                 [ 27%]
+tests/test_pricing.py ........                                           [ 72%]
+tests/test_text.py .....                                                 [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_total_applies_discount_then_tax _____________________
+
+    def test_total_applies_discount_then_tax():
+        cart = Cart()
+        cart.add("book", "12.50", 2)
+>       assert cart.total(discount_percent=10) == Decimal("27.00")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cart.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+shop/cart.py:36: in total
+    settings = get_settings()
+               ^^^^^^^^^^^^^^
+shop/config.py:17: in get_settings
+    tax_rate=Decimal(os.environ["SHOP_TAX_RATE"]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'PATH': '/opt/hostedtoolcache/Python/3.12.7/x64/bin:/usr/local/bin:/usr/bin:/bin', 'HOME': '/home/run..., 'PYTEST_VERSION': '9.2.0', 'PYTEST_CURRENT_TEST': 'tests/test_cart.py::test_total_applies_discount_then_tax (call)'})
+key = 'SHOP_TAX_RATE'
+
+>   ???
+E   KeyError: 'SHOP_TAX_RATE'
+
+<frozen os>:709: KeyError
+_________________________ test_empty_cart_totals_zero __________________________
+
+    def test_empty_cart_totals_zero():
+>       assert Cart().total() == Decimal("0.00")
+               ^^^^^^^^^^^^^^
+
+tests/test_cart.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+shop/cart.py:36: in total
+    settings = get_settings()
+               ^^^^^^^^^^^^^^
+shop/config.py:17: in get_settings
+    tax_rate=Decimal(os.environ["SHOP_TAX_RATE"]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'PATH': '/opt/hostedtoolcache/Python/3.12.7/x64/bin:/usr/local/bin:/usr/bin:/bin', 'HOME': '/home/run...LOR': '1', 'PYTEST_VERSION': '9.2.0', 'PYTEST_CURRENT_TEST': 'tests/test_cart.py::test_empty_cart_totals_zero (call)'})
+key = 'SHOP_TAX_RATE'
+
+>   ???
+E   KeyError: 'SHOP_TAX_RATE'
+
+<frozen os>:709: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_cart.py::test_total_applies_discount_then_tax - KeyError: 'SHOP_TAX_RATE'
+FAILED tests/test_cart.py::test_empty_cart_totals_zero - KeyError: 'SHOP_TAX_RATE'
+========================= 2 failed, 16 passed in 0.17s =========================
+##[error]Process completed with exit code 1.

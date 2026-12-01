@@ -1,0 +1,38 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+All checks passed!
+##[group]Run python -m pytest -p no:cacheprovider --color=no
+python -m pytest -p no:cacheprovider --color=no
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/shop/shop
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 18 items
+
+tests/test_cart.py .....                                                 [ 27%]
+tests/test_pricing.py ........                                           [ 72%]
+tests/test_text.py ...F.                                                 [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_format_price_known_currency _______________________
+
+    def test_format_price_known_currency():
+>       assert format_price(1234.5, "EUR") == "€1,234.50"
+E       AssertionError: assert '€1234.50' == '€1,234.50'
+E         
+E         - €1,234.50
+E         ?   -
+E         + €1234.50
+
+tests/test_text.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_text.py::test_format_price_known_currency - AssertionError:...
+========================= 1 failed, 17 passed in 0.21s =========================
+##[error]Process completed with exit code 1.

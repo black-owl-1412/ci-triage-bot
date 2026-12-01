@@ -1,0 +1,7 @@
+diff --git a/requirements.txt b/requirements.txt
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1 +1,2 @@
+-# Runtime dependencies for the shop package (none yet).
++# Runtime dependencies for the shop package.
++requests>=2.31,<2.0

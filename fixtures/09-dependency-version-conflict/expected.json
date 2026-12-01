@@ -1,0 +1,15 @@
+{
+  "id": "09-dependency-version-conflict",
+  "category": "dependency",
+  "title": "Pin HTTP stack for reproducible builds",
+  "root_cause": "requirements.txt pins urllib3==1.20, which conflicts with requests==2.31.0 (needs urllib3>=1.21.1).",
+  "culprit_files": [
+    "requirements.txt"
+  ],
+  "evidence": [
+    "urllib3"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

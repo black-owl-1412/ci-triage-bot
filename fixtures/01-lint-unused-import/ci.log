@@ -1,0 +1,25 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+F401 [*] `json` imported but unused
+ --> shop/pricing.py:3:8
+  |
+1 | """Money helpers. All amounts are Decimal, rounded to cents."""
+2 |
+3 | import json
+  |        ^^^^
+4 | from decimal import ROUND_HALF_UP, Decimal
+  |
+help: Remove unused import: `json`
+  |
+2 |
+  - import json
+3 | from decimal import ROUND_HALF_UP, Decimal
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
+##[error]Process completed with exit code 1.

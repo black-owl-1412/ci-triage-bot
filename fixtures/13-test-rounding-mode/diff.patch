@@ -1,0 +1,19 @@
+diff --git a/shop/pricing.py b/shop/pricing.py
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -1,13 +1,13 @@
+ """Money helpers. All amounts are Decimal, rounded to cents."""
+ 
+-from decimal import ROUND_HALF_UP, Decimal
++from decimal import ROUND_DOWN, Decimal
+ 
+ CENT = Decimal("0.01")
+ 
+ 
+ def to_money(value) -> Decimal:
+     """Convert an int, float, str or Decimal to a Decimal rounded to cents."""
+-    return Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)
++    return Decimal(str(value)).quantize(CENT, rounding=ROUND_DOWN)
+ 
+ 
+ def apply_discount(price, percent) -> Decimal:

@@ -1,0 +1,10 @@
+diff --git a/shop/cart.py b/shop/cart.py
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -34,5 +34,6 @@
+ 
+     def total(self, discount_percent=0) -> Decimal:
+         settings = get_settings()
++        currency = settings.currency
+         discounted = apply_discount(self.subtotal(), discount_percent)
+         return add_tax(discounted, settings.tax_rate)

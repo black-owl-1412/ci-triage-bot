@@ -1,0 +1,15 @@
+{
+  "id": "14-test-subtotal-ignores-quantity",
+  "category": "test_failure",
+  "title": "Speed up subtotal",
+  "root_cause": "Cart.subtotal sums unit_price instead of line_total, so quantities are ignored.",
+  "culprit_files": [
+    "shop/cart.py"
+  ],
+  "evidence": [
+    "quantity"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

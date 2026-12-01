@@ -1,0 +1,16 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+invalid-syntax: Unexpected indentation
+  --> shop/text.py:14:1
+   |
+12 |     """Turn 'Café Crème 250g' into 'cafe-creme-250g'."""
+13 |     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+14 |         return re.sub(r"[^a-zA-Z0-9]+", "-", ascii_text).strip("-").lower()
+   | ^^^^^^^^
+
+Found 1 error.
+##[error]Process completed with exit code 1.

@@ -1,0 +1,12 @@
+diff --git a/shop/cart.py b/shop/cart.py
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -30,7 +30,7 @@
+         self.items.append(LineItem(sku, to_money(unit_price), quantity))
+ 
+     def subtotal(self) -> Decimal:
+-        return to_money(sum((item.line_total for item in self.items), Decimal(0)))
++        return to_money(sum((item.unit_price for item in self.items), Decimal(0)))
+ 
+     def total(self, discount_percent=0) -> Decimal:
+         settings = get_settings()

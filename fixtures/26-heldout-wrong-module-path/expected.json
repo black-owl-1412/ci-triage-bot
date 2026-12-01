@@ -1,0 +1,16 @@
+{
+  "id": "26-heldout-wrong-module-path",
+  "category": "import_error",
+  "title": "Point cart at the new prices module",
+  "root_cause": "shop/cart.py imports from shop.prices, but the module is shop.pricing.",
+  "culprit_files": [
+    "shop/cart.py"
+  ],
+  "evidence": [
+    "shop.prices",
+    "prices"
+  ],
+  "flaky": false,
+  "split": "heldout",
+  "tags": []
+}

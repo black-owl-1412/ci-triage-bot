@@ -1,0 +1,17 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+invalid-syntax: Expected `:`, found newline
+  --> shop/pricing.py:13:46
+   |
+13 | def apply_discount(price, percent) -> Decimal
+   |                                              ^
+14 |     """Return the price after taking `percent` off."""
+15 |     if not 0 <= percent <= 100:
+   |
+
+Found 1 error.
+##[error]Process completed with exit code 1.

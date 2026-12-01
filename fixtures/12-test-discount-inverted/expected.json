@@ -1,0 +1,19 @@
+{
+  "id": "12-test-discount-inverted",
+  "category": "test_failure",
+  "title": "Simplify discount math",
+  "root_cause": "apply_discount now multiplies by percent/100 instead of (100 - percent)/100, returning the discount amount.",
+  "culprit_files": [
+    "shop/pricing.py"
+  ],
+  "evidence": [
+    "remaining",
+    "invert",
+    "percent / 100",
+    "percent/100",
+    "discount amount"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01-lint-unused-import",
+  "category": "lint",
+  "title": "Add JSON export helper (unfinished)",
+  "root_cause": "`import json` was added to shop/pricing.py but never used (ruff F401).",
+  "culprit_files": [
+    "shop/pricing.py"
+  ],
+  "evidence": [
+    "json"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

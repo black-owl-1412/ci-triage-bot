@@ -1,0 +1,118 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+All checks passed!
+##[group]Run python -m pytest -p no:cacheprovider --color=no
+python -m pytest -p no:cacheprovider --color=no
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/shop/shop
+configfile: pyproject.toml
+testpaths: tests
+collected 18 items
+
+tests/test_cart.py .F..F                                                 [ 27%]
+tests/test_pricing.py .FFFF...                                           [ 72%]
+tests/test_text.py .....                                                 [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_total_applies_discount_then_tax _____________________
+
+    def test_total_applies_discount_then_tax():
+        cart = Cart()
+        cart.add("book", "12.50", 2)
+>       assert cart.total(discount_percent=10) == Decimal("27.00")
+E       AssertionError: assert Decimal('3.00') == Decimal('27.00')
+E        +  where Decimal('3.00') = total(discount_percent=10)
+E        +    where total = Cart(items=[LineItem(sku='book', unit_price=Decimal('12.50'), quantity=2)]).total
+E        +  and   Decimal('27.00') = Decimal('27.00')
+
+tests/test_cart.py:24: AssertionError
+____________________________ test_tax_rate_from_env ____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b00114b0490>
+
+    def test_tax_rate_from_env(monkeypatch):
+        monkeypatch.setenv("SHOP_TAX_RATE", "0.10")
+        cart = Cart()
+        cart.add("book", 10)
+>       assert cart.total() == Decimal("11.00")
+E       AssertionError: assert Decimal('0.00') == Decimal('11.00')
+E        +  where Decimal('0.00') = total()
+E        +    where total = Cart(items=[LineItem(sku='book', unit_price=Decimal('10.00'), quantity=1)]).total
+E        +  and   Decimal('11.00') = Decimal('11.00')
+
+tests/test_cart.py:40: AssertionError
+______________________ test_apply_discount[100-0-100.00] _______________________
+
+price = 100, percent = 0, expected = '100.00'
+
+    @pytest.mark.parametrize(
+        ("price", "percent", "expected"),
+        [(100, 0, "100.00"), (100, 25, "75.00"), ("19.99", 10, "17.99"), (50, 100, "0.00")],
+    )
+    def test_apply_discount(price, percent, expected):
+>       assert apply_discount(price, percent) == Decimal(expected)
+E       AssertionError: assert Decimal('0.00') == Decimal('100.00')
+E        +  where Decimal('0.00') = apply_discount(100, 0)
+E        +  and   Decimal('100.00') = Decimal('100.00')
+
+tests/test_pricing.py:18: AssertionError
+______________________ test_apply_discount[100-25-75.00] _______________________
+
+price = 100, percent = 25, expected = '75.00'
+
+    @pytest.mark.parametrize(
+        ("price", "percent", "expected"),
+        [(100, 0, "100.00"), (100, 25, "75.00"), ("19.99", 10, "17.99"), (50, 100, "0.00")],
+    )
+    def test_apply_discount(price, percent, expected):
+>       assert apply_discount(price, percent) == Decimal(expected)
+E       AssertionError: assert Decimal('25.00') == Decimal('75.00')
+E        +  where Decimal('25.00') = apply_discount(100, 25)
+E        +  and   Decimal('75.00') = Decimal('75.00')
+
+tests/test_pricing.py:18: AssertionError
+_____________________ test_apply_discount[19.99-10-17.99] ______________________
+
+price = '19.99', percent = 10, expected = '17.99'
+
+    @pytest.mark.parametrize(
+        ("price", "percent", "expected"),
+        [(100, 0, "100.00"), (100, 25, "75.00"), ("19.99", 10, "17.99"), (50, 100, "0.00")],
+    )
+    def test_apply_discount(price, percent, expected):
+>       assert apply_discount(price, percent) == Decimal(expected)
+E       AssertionError: assert Decimal('2.00') == Decimal('17.99')
+E        +  where Decimal('2.00') = apply_discount('19.99', 10)
+E        +  and   Decimal('17.99') = Decimal('17.99')
+
+tests/test_pricing.py:18: AssertionError
+_______________________ test_apply_discount[50-100-0.00] _______________________
+
+price = 50, percent = 100, expected = '0.00'
+
+    @pytest.mark.parametrize(
+        ("price", "percent", "expected"),
+        [(100, 0, "100.00"), (100, 25, "75.00"), ("19.99", 10, "17.99"), (50, 100, "0.00")],
+    )
+    def test_apply_discount(price, percent, expected):
+>       assert apply_discount(price, percent) == Decimal(expected)
+E       AssertionError: assert Decimal('50.00') == Decimal('0.00')
+E        +  where Decimal('50.00') = apply_discount(50, 100)
+E        +  and   Decimal('0.00') = Decimal('0.00')
+
+tests/test_pricing.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cart.py::test_total_applies_discount_then_tax - AssertionEr...
+FAILED tests/test_cart.py::test_tax_rate_from_env - AssertionError: assert De...
+FAILED tests/test_pricing.py::test_apply_discount[100-0-100.00] - AssertionEr...
+FAILED tests/test_pricing.py::test_apply_discount[100-25-75.00] - AssertionEr...
+FAILED tests/test_pricing.py::test_apply_discount[19.99-10-17.99] - Assertion...
+FAILED tests/test_pricing.py::test_apply_discount[50-100-0.00] - AssertionErr...
+========================= 6 failed, 12 passed in 0.04s =========================
+##[error]Process completed with exit code 1.

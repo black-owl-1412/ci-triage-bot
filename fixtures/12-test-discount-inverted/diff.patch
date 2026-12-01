@@ -1,0 +1,12 @@
+diff --git a/shop/pricing.py b/shop/pricing.py
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -14,7 +14,7 @@
+     """Return the price after taking `percent` off."""
+     if not 0 <= percent <= 100:
+         raise ValueError(f"discount must be between 0 and 100, got {percent}")
+-    remaining = (Decimal(100) - Decimal(str(percent))) / Decimal(100)
++    remaining = Decimal(str(percent)) / Decimal(100)
+     return to_money(Decimal(str(price)) * remaining)
+ 
+ 

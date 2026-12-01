@@ -1,0 +1,12 @@
+diff --git a/shop/text.py b/shop/text.py
+--- a/shop/text.py
++++ b/shop/text.py
+@@ -11,7 +11,7 @@
+ def slugify(text: str) -> str:
+     """Turn 'Café Crème 250g' into 'cafe-creme-250g'."""
+     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+-    return re.sub(r"[^a-zA-Z0-9]+", "-", ascii_text).strip("-").lower()
++    return re.sub(r"[^a-zA-Z]+", "-", ascii_text).strip("-").lower()
+ 
+ 
+ def format_price(amount, currency: str) -> str:

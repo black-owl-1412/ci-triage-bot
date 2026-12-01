@@ -1,0 +1,94 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+All checks passed!
+##[group]Run python -m pytest -p no:cacheprovider --color=no
+python -m pytest -p no:cacheprovider --color=no
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/shop/shop
+configfile: pyproject.toml
+testpaths: tests
+collected 18 items
+
+tests/test_cart.py .FF.F                                                 [ 27%]
+tests/test_pricing.py ........                                           [ 72%]
+tests/test_text.py .....                                                 [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_total_applies_discount_then_tax _____________________
+
+    def test_total_applies_discount_then_tax():
+        cart = Cart()
+        cart.add("book", "12.50", 2)
+>       assert cart.total(discount_percent=10) == Decimal("27.00")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cart.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cart(items=[LineItem(sku='book', unit_price=Decimal('12.50'), quantity=2)])
+discount_percent = 10
+
+    def total(self, discount_percent=0) -> Decimal:
+        settings = get_settings()
+        discounted = apply_discount(self.subtotal(), discount_percent)
+>       return add_tax(discounted, settings.tax_rate)
+                                   ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Settings' object has no attribute 'tax_rate'. Did you mean: 'vat_rate'?
+
+shop/cart.py:38: AttributeError
+_________________________ test_empty_cart_totals_zero __________________________
+
+    def test_empty_cart_totals_zero():
+>       assert Cart().total() == Decimal("0.00")
+               ^^^^^^^^^^^^^^
+
+tests/test_cart.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cart(items=[]), discount_percent = 0
+
+    def total(self, discount_percent=0) -> Decimal:
+        settings = get_settings()
+        discounted = apply_discount(self.subtotal(), discount_percent)
+>       return add_tax(discounted, settings.tax_rate)
+                                   ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Settings' object has no attribute 'tax_rate'. Did you mean: 'vat_rate'?
+
+shop/cart.py:38: AttributeError
+____________________________ test_tax_rate_from_env ____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dc1d2b30050>
+
+    def test_tax_rate_from_env(monkeypatch):
+        monkeypatch.setenv("SHOP_TAX_RATE", "0.10")
+        cart = Cart()
+        cart.add("book", 10)
+>       assert cart.total() == Decimal("11.00")
+               ^^^^^^^^^^^^
+
+tests/test_cart.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Cart(items=[LineItem(sku='book', unit_price=Decimal('10.00'), quantity=1)])
+discount_percent = 0
+
+    def total(self, discount_percent=0) -> Decimal:
+        settings = get_settings()
+        discounted = apply_discount(self.subtotal(), discount_percent)
+>       return add_tax(discounted, settings.tax_rate)
+                                   ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Settings' object has no attribute 'tax_rate'. Did you mean: 'vat_rate'?
+
+shop/cart.py:38: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_cart.py::test_total_applies_discount_then_tax - AttributeEr...
+FAILED tests/test_cart.py::test_empty_cart_totals_zero - AttributeError: 'Set...
+FAILED tests/test_cart.py::test_tax_rate_from_env - AttributeError: 'Settings...
+========================= 3 failed, 15 passed in 0.03s =========================
+##[error]Process completed with exit code 1.

@@ -1,0 +1,15 @@
+{
+  "id": "08-dependency-nonexistent-version",
+  "category": "dependency",
+  "title": "Add requests for currency rates API",
+  "root_cause": "requirements.txt pins `requests==99.0.0`, a version that does not exist on PyPI.",
+  "culprit_files": [
+    "requirements.txt"
+  ],
+  "evidence": [
+    "99.0.0"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

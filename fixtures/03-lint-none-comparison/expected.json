@@ -1,0 +1,15 @@
+{
+  "id": "03-lint-none-comparison",
+  "category": "lint",
+  "title": "Handle None in slugify",
+  "root_cause": "slugify compares `text == None` instead of `text is None` (ruff E711).",
+  "culprit_files": [
+    "shop/text.py"
+  ],
+  "evidence": [
+    "None"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

@@ -1,0 +1,27 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+F841 Local variable `currency` is assigned to but never used
+  --> shop/cart.py:37:9
+   |
+35 |     def total(self, discount_percent=0) -> Decimal:
+36 |         settings = get_settings()
+37 |         currency = settings.currency
+   |         ^^^^^^^^
+38 |         discounted = apply_discount(self.subtotal(), discount_percent)
+39 |         return add_tax(discounted, settings.tax_rate)
+   |
+help: Remove assignment to unused variable `currency`
+   |
+36 |         settings = get_settings()
+   -         currency = settings.currency
+37 |         discounted = apply_discount(self.subtotal(), discount_percent)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 1 error.
+1 unsafe fix available with `--fix --unsafe-fixes`.
+##[error]Process completed with exit code 1.

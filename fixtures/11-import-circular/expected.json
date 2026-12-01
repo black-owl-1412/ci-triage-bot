@@ -1,0 +1,15 @@
+{
+  "id": "11-import-circular",
+  "category": "import_error",
+  "title": "Add cart_total_with_tax helper to pricing",
+  "root_cause": "shop/pricing.py now imports shop.cart, which imports shop.pricing: a circular import.",
+  "culprit_files": [
+    "shop/pricing.py"
+  ],
+  "evidence": [
+    "circular"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "19-env-invalid-default",
+  "category": "env_config",
+  "title": "Make default tax rate more readable",
+  "root_cause": "The default SHOP_TAX_RATE changed to \"20%\", which Decimal cannot parse (InvalidOperation).",
+  "culprit_files": [
+    "shop/config.py"
+  ],
+  "evidence": [
+    "20%"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

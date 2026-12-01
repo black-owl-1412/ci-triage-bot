@@ -1,0 +1,20 @@
+diff --git a/shop/pricing.py b/shop/pricing.py
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -1,6 +1,8 @@
+ """Money helpers. All amounts are Decimal, rounded to cents."""
+ 
+ from decimal import ROUND_HALF_UP, Decimal
++
++from shop.cart import Cart
+ 
+ CENT = Decimal("0.01")
+ 
+@@ -21,3 +23,7 @@
+ def add_tax(price, rate) -> Decimal:
+     """Return the price with tax added. `rate` is a fraction, e.g. 0.20 for 20%."""
+     return to_money(Decimal(str(price)) * (Decimal(1) + Decimal(str(rate))))
++
++
++def cart_total_with_tax(cart: Cart, rate) -> Decimal:
++    return add_tax(cart.subtotal(), rate)

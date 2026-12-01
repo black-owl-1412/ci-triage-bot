@@ -1,0 +1,15 @@
+{
+  "id": "17-runtime-attribute-error",
+  "category": "runtime_error",
+  "title": "Rename tax_rate to vat_rate in settings",
+  "root_cause": "Settings.tax_rate was renamed to vat_rate in shop/config.py, but Cart.total still reads settings.tax_rate.",
+  "culprit_files": [
+    "shop/config.py"
+  ],
+  "evidence": [
+    "vat_rate"
+  ],
+  "flaky": false,
+  "split": "tuned",
+  "tags": []
+}

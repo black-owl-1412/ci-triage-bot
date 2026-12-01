@@ -1,0 +1,18 @@
+{
+  "id": "22-heldout-impossible-version-range",
+  "category": "dependency",
+  "title": "Allow newer requests versions",
+  "root_cause": "requirements.txt asks for requests>=2.31,<2.0, a version range no release can satisfy.",
+  "culprit_files": [
+    "requirements.txt"
+  ],
+  "evidence": [
+    "<2.0",
+    "range",
+    "specifier",
+    "satisf"
+  ],
+  "flaky": false,
+  "split": "heldout",
+  "tags": []
+}

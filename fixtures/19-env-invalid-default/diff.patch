@@ -1,0 +1,10 @@
+diff --git a/shop/config.py b/shop/config.py
+--- a/shop/config.py
++++ b/shop/config.py
+@@ -14,5 +14,5 @@
+ def get_settings() -> Settings:
+     return Settings(
+         currency=os.environ.get("SHOP_CURRENCY", "EUR"),
+-        tax_rate=Decimal(os.environ.get("SHOP_TAX_RATE", "0.20")),
++        tax_rate=Decimal(os.environ.get("SHOP_TAX_RATE", "20%")),
+     )

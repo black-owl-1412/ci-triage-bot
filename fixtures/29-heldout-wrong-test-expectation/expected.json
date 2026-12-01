@@ -1,0 +1,19 @@
+{
+  "id": "29-heldout-wrong-test-expectation",
+  "category": "test_failure",
+  "title": "Update tax test",
+  "root_cause": "The code is fine: the PR changed test_add_tax to expect 12.20, but 10.00 plus 20% tax is 12.00.",
+  "culprit_files": [
+    "tests/test_pricing.py"
+  ],
+  "evidence": [
+    "12.20",
+    "expectation",
+    "expected value"
+  ],
+  "flaky": false,
+  "split": "heldout",
+  "tags": [
+    "misleading"
+  ]
+}

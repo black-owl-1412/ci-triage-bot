@@ -1,0 +1,28 @@
+##[group]Run python -m pip install --disable-pip-version-check -r requirements.txt
+python -m pip install --disable-pip-version-check -r requirements.txt
+##[endgroup]
+##[group]Run python -m ruff check --no-cache --output-format=full .
+python -m ruff check --no-cache --output-format=full .
+##[endgroup]
+E711 Comparison to `None` should be `cond is None`
+  --> shop/text.py:13:16
+   |
+11 | def slugify(text: str) -> str:
+12 |     """Turn 'Café Crème 250g' into 'cafe-creme-250g'."""
+13 |     if text == None:
+   |                ^^^^
+14 |         return ""
+15 |     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+   |
+help: Replace with `cond is None`
+   |
+12 |     """Turn 'Café Crème 250g' into 'cafe-creme-250g'."""
+   -     if text == None:
+13 +     if text is None:
+14 |         return ""
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 1 error.
+1 unsafe fix available with `--fix --unsafe-fixes`.
+##[error]Process completed with exit code 1.

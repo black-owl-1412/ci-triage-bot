@@ -1,0 +1,12 @@
+diff --git a/shop/cart.py b/shop/cart.py
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -27,7 +27,7 @@
+     items: list[LineItem] = field(default_factory=list)
+ 
+     def add(self, sku: str, unit_price, quantity: int = 1) -> None:
+-        self.items.append(LineItem(sku, to_money(unit_price), quantity))
++        self.items.append(LineItem(sku, unit_price, quantity))
+ 
+     def subtotal(self) -> Decimal:
+         return to_money(sum((item.line_total for item in self.items), Decimal(0)))

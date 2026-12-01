@@ -1,0 +1,17 @@
+{
+  "id": "25-heldout-renamed-env-var",
+  "category": "env_config",
+  "title": "Use VAT naming for the tax setting",
+  "root_cause": "get_settings now reads SHOP_VAT_RATE instead of SHOP_TAX_RATE, so the configured tax rate is ignored.",
+  "culprit_files": [
+    "shop/config.py"
+  ],
+  "evidence": [
+    "SHOP_VAT_RATE"
+  ],
+  "flaky": false,
+  "split": "heldout",
+  "tags": [
+    "misleading"
+  ]
+}
