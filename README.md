@@ -53,7 +53,7 @@ The **tuned** set (20) was used while building the prompt and the rules. The **h
 |---|---|---|---|---|---|---|---|
 | Keyword rules (no LLM) | 19/20 | 20/20 | 0/20 | **6/9** | **9/9** | **0/9** | instant |
 | Llama 3.2 3B | 16/20 | 19/20 | 17/20 | **4/9** | **7/9** | **5/9** | 25 s |
-<!-- 8B ROW -->
+| Llama 3.1 8B | 17/20 | 19/20 | 16/20 | **7/9** | **8/9** | **9/9** | 89 s |
 
 Raw outputs for every scenario are in [`results/`](results/). Reproduce them with `python -m bench.eval`.
 
@@ -61,15 +61,17 @@ Raw outputs for every scenario are in [`results/`](results/). Reproduce them wit
 
 - **Keyword rules win at classification, but they can't explain anything.** Rules written by someone who knows the scenarios score 19/20, then drop to 6/9 on held-out cases. For example, `KeyError: 'MAD'` looks like a missing environment variable but is a code bug. That drop is exactly why the held-out set exists.
 - **The LLM's value is the explanation.** Rules never say *what* changed. The 3B model names the exact change in 17/20 tuned cases, and pinpoints the culprit even when the traceback points somewhere else.
-- **The 3B model's weak spot is the category.** It over-uses "import error" for anything with an exception, and it never recognised a flaky test.
+- **The 3B model's weak spot is the category.** It over-uses "import error" for anything with an exception.
+- **8B is the only approach that beats the rules on held-out categories** (7/9 vs 6/9). It also explains all 9 held-out cases and never looped, but it is about 3.5× slower on a CPU (89 s vs 25 s per diagnosis). The default stays 3B for speed; set `LLM_MODEL=llama3.1:8b` for accuracy.
+- **No model recognised a flaky test.** Both labelled the random-input and set-ordering failures as ordinary test failures. A single log can't show nondeterminism, so this likely needs a re-run signal rather than a better prompt.
 - **More prompt isn't always better.** A longer prompt with an 8-step decision list and "quote the error line first" scored *worse* (14/20 category, 17/20 culprit) than the simple prompt plus code rules. It was discarded.
-- **Reliability matters as much as accuracy.** Two held-out failures happened because the model looped until Ollama aborted it, twice in a row. The bot reports that as an error instead of posting a wrong comment.
+- **Reliability matters as much as accuracy.** Two of the 3B model's held-out failures happened because it looped until Ollama aborted it, twice in a row. The bot reports that as an error instead of posting a wrong comment.
 
 ### Limitations
 
 - The benchmark is one small Python project. 29 scenarios with 9 held out is enough to compare approaches, but not enough for precise accuracy figures.
 - "Explained" is a keyword check, not a human judgement of explanation quality.
-- On a CPU, a diagnosis takes 15–80 seconds. On GitHub's free runners, the whole triage job (install Ollama, load the model, diagnose, comment) took 84 seconds with the model cached and 222 seconds on the first run.
+- On a CPU, a diagnosis takes 10–80 seconds with 3B and 40–240 seconds with 8B. On GitHub's free runners, the whole triage job (install Ollama, load the model, diagnose, comment) took 84 seconds with the model cached and 222 seconds on the first run.
 
 ## The benchmark
 
