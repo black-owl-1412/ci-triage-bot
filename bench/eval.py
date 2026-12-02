@@ -17,7 +17,8 @@ Usage:
     python -m bench.eval --baseline     # keyword rules, no LLM
     python -m bench.eval --only 11 17   # fixtures whose id starts with 11 or 17
 
-Full runs are saved to results/<model>.json so they can be compared.
+Results are saved to results/<model>.json after every scenario; --only updates
+those scenarios in the saved file and keeps the rest.
 """
 
 import argparse
@@ -97,6 +98,17 @@ def summarise(rows: list[dict]) -> dict:
     }
 
 
+def merge(previous: list[dict], new: list[dict]) -> list[dict]:
+    by_id = {row["id"]: row for row in previous} | {row["id"]: row for row in new}
+    return [by_id[key] for key in sorted(by_id)]
+
+
+def save(out: Path, name: str, rows: list[dict]) -> dict:
+    summary = {"model": name, **summarise(rows)}
+    out.write_text(json.dumps({"summary": summary, "results": rows}, indent=2, ensure_ascii=False) + "\n")
+    return summary
+
+
 def describe(name: str, s: dict) -> str:
     n = s["scenarios"]
     if not n:
@@ -133,6 +145,10 @@ def main() -> int:
     if args.only:
         fixtures = [p for p in fixtures if any(p.name.startswith(prefix) for prefix in args.only)]
 
+    RESULTS.mkdir(exist_ok=True)
+    out = RESULTS / f"{name.replace('/', '__').replace(':', '_')}.json"
+    # --only re-scores some scenarios and keeps the others from the last saved run.
+    previous = json.loads(out.read_text())["results"] if args.only and out.exists() else []
     print(f"Evaluating {name} on {len(fixtures)} scenarios\n", flush=True)
     rows = []
     for fixture in fixtures:
@@ -142,6 +158,7 @@ def main() -> int:
             print(f"\nerror: {explain_api_error(exc, config)}", file=sys.stderr)
             return 1
         rows.append(row)
+        save(out, name, merge(previous, rows))
         got = row.get("diagnosis", {})
         mark = "✓" if row["category_ok"] else "✗"
         mark_file = "✓" if row["culprit_ok"] else "✗"
@@ -153,17 +170,14 @@ def main() -> int:
             flush=True,
         )
 
-    summary = {"model": name, **summarise(rows)}
+    rows = merge(previous, rows)
+    summary = save(out, name, rows)
     print()
     for key in ("all", *SPLITS):
         print(describe(key, summary[key]))
     print(f"avg {summary['avg_seconds']}s per diagnosis · {summary['total_tokens']:,} tokens")
 
-    if not args.only:
-        RESULTS.mkdir(exist_ok=True)
-        out = RESULTS / f"{name.replace('/', '__').replace(':', '_')}.json"
-        out.write_text(json.dumps({"summary": summary, "results": rows}, indent=2, ensure_ascii=False) + "\n")
-        print(f"saved {out.relative_to(ROOT)}")
+    print(f"saved {out.relative_to(ROOT)}")
     return 0
 
 

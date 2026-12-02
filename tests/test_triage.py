@@ -228,3 +228,30 @@ def test_config_remote_api_requires_a_key(clean_env):
         LLMConfig.from_env()
     clean_env.setenv("LLM_API_KEY", "k")
     assert not LLMConfig.from_env().is_local
+
+
+def test_diagnose_retries_when_the_server_aborts_a_looping_reply():
+    from openai import InternalServerError
+
+    # Build the SDK's own error without a real HTTP response.
+    abort = InternalServerError.__new__(InternalServerError)
+    abort.message = "prediction aborted, token repeat limit reached"
+
+    class AbortingClient(FakeClient):
+        def _create(self, **kwargs):
+            if not self.calls:
+                self.calls.append(kwargs)
+                raise abort
+            return super()._create(**kwargs)
+
+    client = AbortingClient(json.dumps(GOOD_REPLY))
+    diagnosis, _ = diagnose(*fixture("17-runtime-attribute-error"), CONFIG, client)
+    assert diagnosis.culprit_file == "shop/config.py"
+
+    with pytest.raises(DiagnosisError, match="aborted"):
+
+        class AlwaysAborting(FakeClient):
+            def _create(self, **kwargs):
+                raise abort
+
+        diagnose(*fixture("17-runtime-attribute-error"), CONFIG, AlwaysAborting())

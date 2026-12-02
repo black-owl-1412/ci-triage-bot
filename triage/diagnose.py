@@ -4,6 +4,8 @@ import json
 import re
 from dataclasses import asdict, dataclass, replace
 
+from openai import InternalServerError
+
 from triage.categories import CATEGORIES
 from triage.llm import LLMConfig
 from triage.logs import failing_step, trim
@@ -117,14 +119,19 @@ def diagnose(log: str, diff: str, config: LLMConfig, client=None) -> tuple[Diagn
     usage = Usage()
     last_error = None
     for _ in range(MAX_ATTEMPTS):
-        response = client.chat.completions.create(
-            model=config.model,
-            messages=messages,
-            response_format={"type": "json_object"},
-            temperature=0,
-            max_tokens=MAX_REPLY_TOKENS,
-            **extra,
-        )
+        try:
+            response = client.chat.completions.create(
+                model=config.model,
+                messages=messages,
+                response_format={"type": "json_object"},
+                temperature=0,
+                max_tokens=MAX_REPLY_TOKENS,
+                **extra,
+            )
+        except InternalServerError as exc:
+            # Ollama aborts generations that loop ("token repeat limit reached") with a 500.
+            last_error = DiagnosisError(f"The model server aborted the reply: {exc.message}")
+            continue
         if response.usage:
             usage = Usage(
                 usage.prompt_tokens + response.usage.prompt_tokens,
