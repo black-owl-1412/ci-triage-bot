@@ -1,0 +1,595 @@
+{
+  "summary": {
+    "model": "llama3.2:3b",
+    "all": {
+      "scenarios": 29,
+      "category_correct": 20,
+      "culprit_correct": 26,
+      "both_correct": 19,
+      "explained": 22
+    },
+    "tuned": {
+      "scenarios": 20,
+      "category_correct": 16,
+      "culprit_correct": 19,
+      "both_correct": 15,
+      "explained": 17
+    },
+    "heldout": {
+      "scenarios": 9,
+      "category_correct": 4,
+      "culprit_correct": 7,
+      "both_correct": 4,
+      "explained": 5
+    },
+    "avg_seconds": 25.3,
+    "total_tokens": 30516
+  },
+  "results": [
+    {
+      "id": "01-lint-unused-import",
+      "split": "tuned",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "The `json` import is unused and should be removed.",
+        "suggested_fix": "Remove the line `import json` from `shop/pricing.py`",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 696,
+      "seconds": 11.2
+    },
+    {
+      "id": "02-lint-unused-variable",
+      "split": "tuned",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/cart.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/cart.py",
+        "root_cause": "The linter reported that the local variable `currency` is assigned to but never used. To fix this, remove the assignment to `currency` as it is not necessary for the function's behavior.",
+        "suggested_fix": "Remove the line `currency = settings.currency` from the `total` function in `shop/cart.py`.",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 801,
+      "seconds": 21.1
+    },
+    {
+      "id": "03-lint-none-comparison",
+      "split": "tuned",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/text.py",
+        "root_cause": "The `slugify` function should use `text is None` instead of `text == None` to avoid comparing with `None` directly.",
+        "suggested_fix": "Replace `if text == None:` with `if text is None:`",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 872,
+      "seconds": 22.4
+    },
+    {
+      "id": "04-lint-bare-except",
+      "split": "tuned",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/config.py",
+        "root_cause": "The bare `except` clause in the `get_settings` method is not allowed and should be replaced with a specific exception type.",
+        "suggested_fix": "Replace the bare `except` clause with a specific exception type, e.g. `except ValueError:`",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 752,
+      "seconds": 18.3
+    },
+    {
+      "id": "05-syntax-missing-colon",
+      "split": "tuned",
+      "expected_category": "syntax_error",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "syntax_error",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "The missing colon after the function definition caused the linter to fail.",
+        "suggested_fix": "Add a colon after the function definition: def apply_discount(price, percent) -> Decimal:",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 718,
+      "seconds": 18.4
+    },
+    {
+      "id": "06-syntax-bad-indent",
+      "split": "tuned",
+      "expected_category": "syntax_error",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "syntax_error",
+        "culprit_file": "shop/text.py",
+        "root_cause": "The line `return re.sub(r'[^ -ÖØ-öø-˿Ͱ-ͽͿ-῿‌-‍⁰-↏Ⰰ-⿯、-퟿豈-﷏ﷰ-�က0-F￾-￿]`, '-', ascii_text).strip('-').lower()` contains an invalid Unicode character, which is not supported by the `re.sub` function.",
+        "suggested_fix": "Replace `[^a-zA-Z0-9]+` with `[^\\u00A0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\u10000-\\uEFFFF\\FFFE-\\uFFFF]` to `[^\\u00A0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\u10000-\\uEFFFF\\FFFE-\\uFFFF]` to fix the syntax error.",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 1171,
+      "seconds": 63.6
+    },
+    {
+      "id": "07-dependency-missing-package",
+      "split": "tuned",
+      "expected_category": "dependency",
+      "expected_culprits": [
+        "shop/text.py",
+        "requirements.txt"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/text.py",
+        "root_cause": "The 'unidecode' module is missing, which is required by the 'text.py' file. The change under test imports 'unidecode' directly, which is not a valid Python import.",
+        "suggested_fix": "Install the 'unidecode' package using pip: `pip install unidecode` or update the 'requirements.txt' file to include 'unidecode'.",
+        "confidence": 0.5
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 994,
+      "seconds": 29.6
+    },
+    {
+      "id": "08-dependency-nonexistent-version",
+      "split": "tuned",
+      "expected_category": "dependency",
+      "expected_culprits": [
+        "requirements.txt"
+      ],
+      "diagnosis": {
+        "category": "dependency",
+        "culprit_file": "requirements.txt",
+        "root_cause": "The version of the 'requests' package specified in the requirements.txt file (requests==99.0.0) does not exist in the Python package index, causing the installation to fail.",
+        "suggested_fix": "Update the version of the 'requests' package to a valid one, such as requests==2.28.1, in the requirements.txt file.",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1779,
+      "seconds": 18.0
+    },
+    {
+      "id": "09-dependency-version-conflict",
+      "split": "tuned",
+      "expected_category": "dependency",
+      "expected_culprits": [
+        "requirements.txt"
+      ],
+      "diagnosis": {
+        "category": "dependency",
+        "culprit_file": "requirements.txt",
+        "root_cause": "The requirements.txt file specifies a version of urllib3 that conflicts with the version required by requests, causing a dependency conflict.",
+        "suggested_fix": "Specify a version range for urllib3 that is compatible with requests, such as urllib3>=1.21.1,<3.0",
+        "confidence": 0.9
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 987,
+      "seconds": 12.9
+    },
+    {
+      "id": "10-import-renamed-function",
+      "split": "tuned",
+      "expected_category": "import_error",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "The `add_tax` function was renamed to `apply_tax` in the diff, causing an ImportError when trying to import it in `shop/cart.py` and `tests/test_cart.py` and `tests/test_pricing.py`.",
+        "suggested_fix": "Rename `add_tax` back to `apply_tax` in `shop/pricing.py` to fix the import error.",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1139,
+      "seconds": 34.5
+    },
+    {
+      "id": "11-import-circular",
+      "split": "tuned",
+      "expected_category": "import_error",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "The `cart_total_with_tax` function in `shop/pricing.py` imports `Cart` from `shop/cart.py`, which is also importing `add_tax` and `to_money` from `shop/pricing.py`, causing a circular import. This change introduces the `cart_total_with_tax` function, which is not necessary and is causing the import error.",
+        "suggested_fix": "Remove the import of `Cart` from `shop/cart.py` in `shop/pricing.py` and instead pass the `Cart` instance as an argument to the `cart_total_with_tax` function.",
+        "confidence": 0.9
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1558,
+      "seconds": 30.2
+    },
+    {
+      "id": "12-test-discount-inverted",
+      "split": "tuned",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/pricing.py",
+        "root_cause": "The bug is in the line where the discount is calculated. The line `remaining = Decimal(str(percent)) / Decimal(100)` is incorrect because it should be `remaining = (Decimal(100) - Decimal(str(percent))) / Decimal(100)` to calculate the remaining percentage. The correct code should be `remaining = (Decimal(100) - Decimal(str(percent))) / Decimal(100)`. The change made was to remove the subtraction from the discount percentage, which is incorrect.",
+        "suggested_fix": "Change `remaining = Decimal(str(percent)) / Decimal(100)` to `remaining = (Decimal(100) - Decimal(str(percent))) / Decimal(100)`",
+        "confidence": 1.0
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 2105,
+      "seconds": 31.0
+    },
+    {
+      "id": "13-test-rounding-mode",
+      "split": "tuned",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/pricing.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "tests/test_pricing.py",
+        "root_cause": "The test failed because the `to_money` function is rounding down instead of up, causing the assertion to fail.",
+        "suggested_fix": "Change `return Decimal(str(value)).quantize(CENT, rounding=ROUND_DOWN)` to `return Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)` in `tests/test_pricing.py::test_to_money_rounds_half_up`",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": false,
+      "explained_ok": true,
+      "tokens": 943,
+      "seconds": 26.0
+    },
+    {
+      "id": "14-test-subtotal-ignores-quantity",
+      "split": "tuned",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/cart.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/cart.py",
+        "root_cause": "The `subtotal` method is incorrectly calculating the subtotal by summing the unit prices instead of the line totals.",
+        "suggested_fix": "Change the `subtotal` method to sum the line totals instead of unit prices.",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 1127,
+      "seconds": 30.8
+    },
+    {
+      "id": "15-test-slug-drops-digits",
+      "split": "tuned",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/text.py",
+        "root_cause": "The `slugify` function incorrectly handles the '-' character in the input string, resulting in an incorrect slug.",
+        "suggested_fix": "Change `return re.sub(r'[^ a-zA-Z0-9]+', '-', ascii_text).strip('-').lower()` to `return re.sub(r'[^ a-zA-Z]+', '-', ascii_text).strip('-').lower()` to correctly handle the '-' character in the input string.",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1046,
+      "seconds": 33.2
+    },
+    {
+      "id": "16-runtime-type-error",
+      "split": "tuned",
+      "expected_category": "runtime_error",
+      "expected_culprits": [
+        "shop/cart.py"
+      ],
+      "diagnosis": {
+        "category": "runtime_error",
+        "culprit_file": "shop/cart.py",
+        "root_cause": "The `subtotal` method in `shop/cart.py` is incorrectly converting the `unit_price` parameter to a string, causing a TypeError when trying to sum the line totals.",
+        "suggested_fix": "Change the `subtotal` method to convert the `unit_price` parameter to a Decimal, like so: `return to_money(sum((item.line_total for item in self.items), Decimal(0)))`",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1364,
+      "seconds": 37.9
+    },
+    {
+      "id": "17-runtime-attribute-error",
+      "split": "tuned",
+      "expected_category": "runtime_error",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/config.py",
+        "root_cause": "The 'tax_rate' attribute was renamed to 'vat_rate' in the Settings class, but the get_settings function still tries to access 'tax_rate'.",
+        "suggested_fix": "Update the get_settings function to use 'vat_rate' instead of 'tax_rate'.",
+        "confidence": 1.0
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1514,
+      "seconds": 17.3
+    },
+    {
+      "id": "18-env-required-var-missing",
+      "split": "tuned",
+      "expected_category": "env_config",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "env_config",
+        "culprit_file": "shop/config.py",
+        "root_cause": "The 'SHOP_TAX_RATE' environment variable is missing, causing a KeyError in the get_settings function.",
+        "suggested_fix": "Set the 'SHOP_TAX_RATE' environment variable to a valid value, e.g. '0.20', before running the tests.",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1416,
+      "seconds": 18.2
+    },
+    {
+      "id": "19-env-invalid-default",
+      "split": "tuned",
+      "expected_category": "env_config",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "env_config",
+        "culprit_file": "shop/config.py",
+        "root_cause": "The 'SHOP_TAX_RATE' environment variable is set to '20%', which is not a valid decimal value. The 'Decimal' class requires a numeric string, not a percentage.",
+        "suggested_fix": "Set 'SHOP_TAX_RATE' to a numeric string, e.g. '0.20' or '20.00'.",
+        "confidence": 1.0
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1306,
+      "seconds": 16.6
+    },
+    {
+      "id": "20-flaky-random-input",
+      "split": "tuned",
+      "expected_category": "flaky",
+      "expected_culprits": [
+        "tests/test_pricing.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "tests/test_pricing.py",
+        "root_cause": "The test `test_discount_always_lowers_price` failed because the `apply_discount` function was not correctly implemented to always lower the price, and the test was asserting that the result was less than `Decimal('100.00')`, which is not true for a discount of 0%.",
+        "suggested_fix": "Implement the `apply_discount` function to correctly calculate the price after applying a discount, and update the test to assert the correct result for each discount percentage.",
+        "confidence": 0.5
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 959,
+      "seconds": 19.6
+    },
+    {
+      "id": "21-heldout-undefined-name",
+      "split": "heldout",
+      "expected_category": "lint",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "lint",
+        "culprit_file": "shop/text.py",
+        "root_cause": "The `CURRENCY_SYMBOLS` constant was replaced with `CURRENCY_SYMBOL` in the `format_price` function, causing a rule violation.",
+        "suggested_fix": "Change `CURRENCY_SYMBOLS` to `CURRENCY_SYMBOL` in `shop/text.py`",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 764,
+      "seconds": 20.0
+    },
+    {
+      "id": "22-heldout-impossible-version-range",
+      "split": "heldout",
+      "expected_category": "dependency",
+      "expected_culprits": [
+        "requirements.txt"
+      ],
+      "diagnosis": {
+        "category": "dependency",
+        "culprit_file": "requirements.txt",
+        "root_cause": "The version of the 'requests' package was changed to be less than 2.0, which is not compatible with the project's requirements.",
+        "suggested_fix": "Change the version of 'requests' back to 2.0 or greater, or update the project's requirements to be compatible with the new version.",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 1778,
+      "seconds": 15.5
+    },
+    {
+      "id": "23-heldout-missing-thousands-separator",
+      "split": "heldout",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/text.py",
+        "root_cause": "The test failed because the formatted price for the 'EUR' currency was incorrect, with the wrong number of decimal places.",
+        "suggested_fix": "Change the line `return f'{symbol}{to_money(amount):,.2f}'` to `return f'{symbol}{to_money(amount):.2f}'` to fix the test failure by removing the trailing comma from the formatted price string.",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 908,
+      "seconds": 24.7
+    },
+    {
+      "id": "24-heldout-dict-lookup-without-fallback",
+      "split": "heldout",
+      "expected_category": "runtime_error",
+      "expected_culprits": [
+        "shop/text.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/text.py",
+        "root_cause": "The change in the `CURRENCY_SYMBOLS` dictionary from using `get()` to directly indexing the dictionary caused a KeyError when the currency 'MAD' is not present.",
+        "suggested_fix": "Change the line `symbol = CURRENCY_SYMBOLS[currency]` back to `symbol = CURRENCY_SYMBOLS.get(currency, f\"{currency} \")` to use the `get()` method and avoid the KeyError.",
+        "confidence": 1.0
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 1007,
+      "seconds": 32.7
+    },
+    {
+      "id": "25-heldout-renamed-env-var",
+      "split": "heldout",
+      "expected_category": "env_config",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "shop/config.py",
+        "root_cause": "The test failed because the cart's total was calculated with the VAT rate instead of the tax rate, due to the incorrect environment variable name in the config.py file.",
+        "suggested_fix": "Change os.environ.get('SHOP_TAX_RATE', '0.20') to os.environ.get('SHOP_TAX_RATE', '0.10') in the config.py file.",
+        "confidence": 0.5
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": false,
+      "tokens": 970,
+      "seconds": 30.0
+    },
+    {
+      "id": "26-heldout-wrong-module-path",
+      "split": "heldout",
+      "expected_category": "import_error",
+      "expected_culprits": [
+        "shop/cart.py"
+      ],
+      "diagnosis": {
+        "category": "import_error",
+        "culprit_file": "shop/cart.py",
+        "root_cause": "The 'shop.pricing' module is missing, and the import statement in 'shop/cart.py' is trying to import from it.",
+        "suggested_fix": "Update the import statement in 'shop/cart.py' to import from 'shop.prices' instead of 'shop.pricing': `from shop.prices import add_tax, apply_discount, to_money`",
+        "confidence": 0.5
+      },
+      "category_ok": true,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 908,
+      "seconds": 27.7
+    },
+    {
+      "id": "27-heldout-set-ordering",
+      "split": "heldout",
+      "expected_category": "flaky",
+      "expected_culprits": [
+        "tests/test_text.py"
+      ],
+      "diagnosis": {
+        "category": "test_failure",
+        "culprit_file": "tests/test_text.py",
+        "root_cause": "The test `test_supported_currencies` is asserting that the list of supported currencies is `['EUR', 'USD', 'GBP']`, but the actual list is `['EUR', 'GBP', 'USD']` due to a typo in the currency code order.",
+        "suggested_fix": "Correct the typo in the currency code order by changing `['EUR', 'USD', 'GBP']` to `['EUR', 'GBP', 'USD']` in the `test_supported_currencies` function.",
+        "confidence": 1.0
+      },
+      "category_ok": false,
+      "culprit_ok": true,
+      "explained_ok": true,
+      "tokens": 934,
+      "seconds": 21.5
+    },
+    {
+      "id": "28-heldout-unclosed-parenthesis",
+      "split": "heldout",
+      "expected_category": "syntax_error",
+      "expected_culprits": [
+        "shop/config.py"
+      ],
+      "error": "No valid diagnosis after 2 attempts: Missing or empty fields: suggested_fix.",
+      "category_ok": false,
+      "culprit_ok": false,
+      "explained_ok": false
+    },
+    {
+      "id": "29-heldout-wrong-test-expectation",
+      "split": "heldout",
+      "expected_category": "test_failure",
+      "expected_culprits": [
+        "tests/test_pricing.py"
+      ],
+      "error": "No valid diagnosis after 2 attempts: The model server aborted the reply: Error code: 500 - prediction aborted, token repeat limit reached",
+      "category_ok": false,
+      "culprit_ok": false,
+      "explained_ok": false
+    }
+  ]
+}
