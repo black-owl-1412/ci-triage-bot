@@ -31,9 +31,12 @@ class FakeClient:
 
     def _create(self, **kwargs):
         self.calls.append(kwargs)
-        message = SimpleNamespace(content=self.replies.pop(0))
+        reply = self.replies.pop(0)
+        content, finish_reason = reply if isinstance(reply, tuple) else (reply, "stop")
+        message = SimpleNamespace(content=content)
         usage = SimpleNamespace(prompt_tokens=100, completion_tokens=20)
-        return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=usage)
+        choice = SimpleNamespace(message=message, finish_reason=finish_reason)
+        return SimpleNamespace(choices=[choice], usage=usage)
 
 
 def fixture(scenario_id: str) -> tuple[str, str]:
@@ -175,6 +178,16 @@ def test_diagnose_retries_once_after_invalid_reply():
     assert diagnosis.culprit_file == "shop/config.py"
     assert usage.calls == 2
     assert "invalid" in client.calls[1]["messages"][-1]["content"]
+
+
+def test_diagnose_retries_when_reply_is_cut_off():
+    # Small models in JSON mode can loop; a reply that hits the token cap must not be trusted.
+    client = FakeClient(('{"category": "lint"' + " " * 50, "length"), json.dumps(GOOD_REPLY))
+    diagnosis, usage = diagnose(*fixture("17-runtime-attribute-error"), CONFIG, client)
+    assert diagnosis.culprit_file == "shop/config.py"
+    assert usage.calls == 2
+    assert client.calls[0]["max_tokens"] == 512
+    assert "cut off" in client.calls[1]["messages"][-1]["content"]
 
 
 def test_diagnose_gives_up_after_two_invalid_replies():

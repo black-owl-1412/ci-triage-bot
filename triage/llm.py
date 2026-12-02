@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from openai import APIConnectionError, NotFoundError, OpenAI
+from openai import APIConnectionError, APITimeoutError, NotFoundError, OpenAI
 
 OLLAMA_BASE_URL = "http://localhost:11434/v1"
 DEFAULT_MODEL = "llama3.2:3b"
@@ -49,13 +49,16 @@ class LLMConfig:
 
     def client(self) -> OpenAI:
         if self.is_local:
-            # CPU inference can take minutes per answer; retrying a slow request only doubles the wait.
-            return OpenAI(api_key=self.api_key, base_url=self.base_url, max_retries=0, timeout=900)
+            # CPU inference is slow, but replies are capped (MAX_REPLY_TOKENS), so 5 minutes is plenty.
+            # Retrying a slow request would only double the wait.
+            return OpenAI(api_key=self.api_key, base_url=self.base_url, max_retries=0, timeout=300)
         # Remote free tiers rate-limit; the SDK retries 429s and honours Retry-After.
         return OpenAI(api_key=self.api_key, base_url=self.base_url, max_retries=6, timeout=120)
 
 
 def explain_api_error(exc: Exception, config: LLMConfig) -> str:
+    if isinstance(exc, APITimeoutError):  # subclass of APIConnectionError, so check it first
+        return f"{config.model} did not answer within the timeout."
     if isinstance(exc, APIConnectionError) and config.is_local:
         return f"cannot reach Ollama at {config.base_url}. Start it with `ollama serve`."
     if isinstance(exc, NotFoundError) and config.is_local:
